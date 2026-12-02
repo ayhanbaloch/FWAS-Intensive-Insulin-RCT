@@ -175,7 +175,8 @@ make_fig5 <- function() {
 
   ggplot(df, aes(x = rr, y = Outcome, color = type)) +
     geom_point(size = 3) +
-    geom_errorbarh(aes(xmin = ci_low, xmax = ci_hi), height = 0.3, linewidth = 0.8) +
+    geom_errorbar(aes(xmin = ci_low, xmax = ci_hi), width = 0.3, linewidth = 0.8,
+                  orientation = "y") +
     geom_vline(xintercept = 1, linetype = "dashed", color = "black") +
     scale_color_manual(values = c(Primary=RED, Subgroup=ORANGE, Secondary=BLUE),
                        name = "Outcome type") +
@@ -195,10 +196,10 @@ make_fig5 <- function() {
 # ---------------------------------------------------------------------------
 
 make_fig6 <- function(twoway_grid) {
-  twoway_grid$decision_region <- with(twoway_grid, case_when(
-    reject  ~ "Both reject",
-    !reject & alpha_star < 0.05 ~ "Neither rejects",
-    !reject & alpha_star >= 0.05 ~ "Neither (alpha>0.05 but trial p=0.006 rejects conventional)"
+  twoway_grid$decision_region <- with(twoway_grid, ifelse(
+    reject, "Both reject",
+    ifelse(alpha_star < 0.05, "Neither rejects",
+           "Neither (alpha>0.05 but trial p=0.006 rejects conventional)")
   ))
 
   ggplot(twoway_grid, aes(x = F, y = pi, fill = reject)) +

@@ -10,9 +10,7 @@ renv.lock
 # Data (raw PDFs not redistributed)
 data/raw/*.pdf
 
-# Generated outputs (reproduced by running analysis)
-figures/png/*.png
-figures/pdf/*.pdf
+# Results tables and simulations (large CSVs, reproduced by running analysis)
 results/tables/*.csv
 results/simulation/*.csv
 results/calculations/
