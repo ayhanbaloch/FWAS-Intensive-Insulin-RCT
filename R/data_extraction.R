@@ -3,7 +3,7 @@
 # Source: N Engl J Med 2001;345:1359-67
 # All numbers verified against original tables. Page references in comments.
 
-library(tibble)
+suppressWarnings(try(library(tibble), silent = TRUE))
 
 # ---------------------------------------------------------------------------
 # 1. Reported data (Table 3, p.1362)
@@ -131,3 +131,35 @@ cat("Sequential analysis boundary: Lan-DeMets with alpha=0.01 stopping boundary\
 cat("APACHE II scores artificially low (sedation, resuscitation before ICU) — acknowledged by authors\n")
 cat("Potential bias: Nurse-driven insulin adjustment; study physician separate from clinical care\n")
 cat("Single centre: results cannot be generalised without independent replication\n")
+
+# ---------------------------------------------------------------------------
+# 5. Flat variable exports (referenced by analysis/01_trial_reconstruction.R)
+# ---------------------------------------------------------------------------
+
+d_control <- vdb2001$d_control
+n_control <- vdb2001$n_control
+p_control <- primary_stats$p_control
+
+d_int <- vdb2001$d_intensive
+n_int <- vdb2001$n_intensive
+p_int <- primary_stats$p_intensive
+
+rd     <- primary_stats$risk_diff
+se_rd  <- primary_stats$se_rd
+z_rd   <- primary_stats$z_rd
+p_rd   <- primary_stats$p_rd_twosided
+
+log_rr <- primary_stats$log_rr
+se_lrr <- primary_stats$se_log_rr
+z_lrr  <- primary_stats$z_lrr
+p_lrr  <- primary_stats$p_lrr_twosided
+
+d5_c <- vdb2001$d5_control
+n5_c <- vdb2001$n5_control
+d5_i <- vdb2001$d5_intensive
+n5_i <- vdb2001$n5_intensive
+
+z5_rd <- longstay_stats$z_rd
+
+# Chi-square test on the subgroup 2x2 table
+chi5 <- chisq.test(matrix(c(d5_c, n5_c - d5_c, d5_i, n5_i - d5_i), nrow = 2))
