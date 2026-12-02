@@ -1,0 +1,63 @@
+variable,value,source_page,category,notes
+n_control,783,p1361,sample_size,Conventional treatment arm
+n_intensive,765,p1361,sample_size,Intensive insulin therapy arm
+n_total,1548,p1361,sample_size,Total enrolled; 14 excluded
+n_excluded,14,p1360,sample_size,5 in other trials; 9 moribund/DNR
+icu_deaths_control,63,p1362,primary_outcome,Deaths during intensive care
+icu_deaths_intensive,35,p1362,primary_outcome,Deaths during intensive care
+icu_mortality_control,0.0804,p1362,primary_outcome,63/783
+icu_mortality_intensive,0.0458,p1362,primary_outcome,35/765
+p_value_adjusted,0.04,p1362,primary_outcome,Adjusted for sequential interim analyses (Lan-DeMets)
+p_value_unadjusted,0.005,p1362,primary_outcome,Nominal chi-square / log-rank
+rr_reduction_apparent,0.42,p1362,primary_outcome,Apparent relative risk reduction
+rr_reduction_adjusted,0.32,p1362,primary_outcome,Median unbiased estimate after sequential adjustment
+rr_reduction_ci_low,0.02,p1362,primary_outcome,Lower 95% CI for adjusted reduction
+rr_reduction_ci_high,0.55,p1362,primary_outcome,Upper 95% CI for adjusted reduction
+longstay_deaths_control,49,p1362,subgroup,>5 days ICU; 243 patients conventional
+longstay_deaths_intensive,22,p1362,subgroup,>5 days ICU; 208 patients intensive
+longstay_n_control,243,p1362,subgroup,Patients staying >5 days in ICU; conventional
+longstay_n_intensive,208,p1362,subgroup,Patients staying >5 days in ICU; intensive
+longstay_mortality_control,0.202,p1362,subgroup,49/243
+longstay_mortality_intensive,0.106,p1362,subgroup,22/208
+longstay_p_value,0.005,p1362,subgroup,Chi-square for >5 days subgroup
+hospital_deaths_control,85,p1362,secondary_outcome,In-hospital mortality; 10.9%
+hospital_deaths_intensive,55,p1362,secondary_outcome,In-hospital mortality; 7.2%
+hospital_mortality_p,0.01,p1362,secondary_outcome,
+septicemia_control,61,p1364,secondary_outcome,7.8% bloodstream infection
+septicemia_intensive,32,p1364,secondary_outcome,4.2% bloodstream infection
+septicemia_reduction_percent,46,p1364,secondary_outcome,Percent reduction
+septicemia_ci_low,25,p1364,secondary_outcome,95% CI lower for reduction
+septicemia_ci_high,67,p1364,secondary_outcome,95% CI upper for reduction
+renal_dialysis_control,64,p1364,secondary_outcome,8.2% required dialysis/hemofiltration
+renal_dialysis_intensive,37,p1364,secondary_outcome,4.8% required dialysis/hemofiltration
+polyneuropathy_control_pct,51.9,p1364,secondary_outcome,51.9% of screened (107/206)
+polyneuropathy_intensive_pct,28.7,p1364,secondary_outcome,28.7% of screened (45/157)
+transfusions_median_control,2,p1364,secondary_outcome,Median units; 243 patients required transfusion
+transfusions_median_intensive,1,p1364,secondary_outcome,Median units; 219 patients required transfusion
+bg_morning_control,153,p1361,glucose_control,mg/dL mean morning glucose
+bg_morning_intensive,103,p1361,glucose_control,mg/dL mean morning glucose
+bg_sd_control,33,p1361,glucose_control,SD of morning glucose mg/dL
+bg_sd_intensive,19,p1361,glucose_control,SD of morning glucose mg/dL
+hypoglycemia_control,6,p1362,safety,Events BG <=40 mg/dL
+hypoglycemia_intensive,39,p1362,safety,Events BG <=40 mg/dL
+target_bg_intensive_low,80,p1360,design,mg/dL lower target for intensive arm
+target_bg_intensive_high,110,p1360,design,mg/dL upper target for intensive arm
+target_bg_conventional_threshold,215,p1360,design,mg/dL threshold to start insulin in conventional arm
+age_control,62.2,p1361,baseline,Mean age conventional arm
+age_sd_control,13.9,p1361,baseline,SD age conventional arm
+age_intensive,63.4,p1361,baseline,Mean age intensive arm
+age_sd_intensive,13.6,p1361,baseline,SD age intensive arm
+pct_male_control,71,p1361,baseline,Percent male
+pct_male_intensive,71,p1361,baseline,Percent male
+pct_cardiac_surgery_control,63,p1361,baseline,Percent admitted post cardiac surgery
+pct_cardiac_surgery_intensive,62,p1361,baseline,Percent admitted post cardiac surgery
+pct_diabetes_control,13,p1361,baseline,Percent with history of diabetes
+pct_diabetes_intensive,13,p1361,baseline,Percent with history of diabetes
+apache_ii_median_control,9,p1361,severity,First 24 hr median APACHE II score
+apache_ii_median_intensive,9,p1361,severity,First 24 hr median APACHE II score
+study_start,2000-02-02,p1360,design,Study enrollment start date
+study_end,2001-01-18,p1360,design,Study enrollment end date; stopped after 4th interim analysis
+institution,Single-centre,p1360,design,University Hospital Gasthuisberg Leuven Belgium
+planned_n,2500,p1361,design,Originally planned sample size for 80% power
+interim_analyses,4,p1361,design,Quarterly interim analyses with Lan-DeMets stopping boundaries
+stopping_alpha,0.01,p1361,design,Two-sided interim stopping boundary

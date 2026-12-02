@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite it as below."
+type: software
+title: "FWAS Retrospective Analysis: Intensive Insulin Therapy in Critically Ill Patients"
+abstract: >
+  Retrospective application of Fidelity-Weighted Adaptive Stringency (FWAS)
+  to Van den Berghe et al. (2001) intensive insulin therapy RCT. Computes
+  adaptive significance thresholds from pre-2001 evidence and compares
+  FWAS decisions against conventional frequentist analysis.
+authors:
+  - family-names: "Murtaza"
+    given-names: "Ayhan"
+    orcid: ""
+version: "1.0.0"
+date-released: "2026-12-03"
+url: "https://github.com/ayhanbaloch/FWAS-Intensive-Insulin-RCT"
+repository-code: "https://github.com/ayhanbaloch/FWAS-Intensive-Insulin-RCT"
+license: MIT
+references:
+  - type: article
+    title: "Intensive Insulin Therapy in Critically Ill Patients"
+    authors:
+      - family-names: "Van den Berghe"
+        given-names: "Greet"
+      - family-names: "Wouters"
+        given-names: "Pieter"
+      - family-names: "Weekers"
+        given-names: "Frank"
+    journal: "New England Journal of Medicine"
+    volume: 345
+    start: 1359
+    end: 1367
+    year: 2001
+    doi: "10.1056/NEJMoa011300"
