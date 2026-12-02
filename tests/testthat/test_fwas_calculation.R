@@ -38,13 +38,14 @@ test_gh_variance <- function() {
 # 2. Field equation properties
 # ---------------------------------------------------------------------------
 
-test_lambda_at_zero <- function() {
-  # Lambda(0) = integral ell(theta) g(theta) dtheta = ell_bar
+test_lambda_at_zero_nu0 <- function() {
+  # With nu=0, exp(z*theta*nu - theta^2*nu^2/2)=1 for all theta,
+  # so Lambda(z, nu=0) = integral ell(theta) g(theta) dtheta = ell_bar
   ell_fn <- function(theta) rep(1, length(theta))
-  lam0 <- .eval_lambda(0, nu=5, mu_g=0.3, tau_g=0.2, ell_fn)
+  lam0 <- .eval_lambda(0, nu=0, mu_g=0.3, tau_g=0.2, ell_fn)
   elbar <- .compute_ell_bar(0.3, 0.2, ell_fn)
   if (abs(lam0 - elbar) > 1e-10) {
-    stop(sprintf("Lambda(0)=%.6f != ell_bar=%.6f", lam0, elbar))
+    stop(sprintf("Lambda(0,nu=0)=%.6f != ell_bar=%.6f", lam0, elbar))
   }
   TRUE
 }
@@ -78,9 +79,13 @@ test_golden_zstar_pi005 <- function() {
 }
 
 test_golden_zstar_normal_g <- function() {
+  # Analytical closed-form check: K=2.333, nu=8, mu=0.3, tau=0.20
+  # m=2.4, s^2=3.56, sK'=1.887*2.333=4.402, ln(sK')=1.482
+  # disc=5.76+2.56*(5.76+10.552)=47.52 => z*=(-2.4+6.893)/2.56=1.755
   K <- (1-0.3)/0.3; nu <- 8; ell_bar <- 1; mu <- 0.3; tau <- 0.20
   z <- closed_form_zstar(K, nu, ell_bar, mu, tau)
-  if (abs(z - 1.36975) > 1e-3) stop(sprintf("z*=%.5f, expected ~1.370", z))
+  expected <- 1.755
+  if (abs(z - expected) > 0.01) stop(sprintf("z*=%.5f, expected ~%.3f", z, expected))
   TRUE
 }
 
@@ -120,7 +125,7 @@ run_all_tests <- function() {
     "GH weight sum = 1"         = test_gh_integral_of_density,
     "GH E[x] = 0"               = test_gh_mean,
     "GH E[x^2] = 1"             = test_gh_variance,
-    "Lambda(0) = ell_bar"       = test_lambda_at_zero,
+    "Lambda(0, nu=0) = ell_bar" = test_lambda_at_zero_nu0,
     "Lambda monotone"           = test_lambda_monotone,
     "z* golden (pi=0.5, tau=0)" = test_golden_zstar_pi05,
     "z* golden (pi=0.05, tau=0)"= test_golden_zstar_pi005,

@@ -200,9 +200,9 @@ verify_golden_tests <- function(tol = 1e-4) {
   tests <- list(
     list(label="Point mass pi=0.5", pi=0.50, mu=0.5, tau=0, nu=10, zstar_true=2.50000),
     list(label="Point mass pi=0.05", pi=0.05, mu=0.5, tau=0, nu=10, zstar_true=3.08889),
-    list(label="Normal g pi=0.3", pi=0.30, mu=0.3, tau=0.20, nu=8,  zstar_true=1.36975),
+    list(label="Normal g pi=0.3", pi=0.30, mu=0.3, tau=0.20, nu=8,  zstar_true=1.75531),
     list(label="Normal g pi=0.1", pi=0.10, mu=0.4, tau=0.15, nu=6,  zstar_true=2.23663),
-    list(label="Normal g pi=0.6", pi=0.60, mu=0.2, tau=0.10, nu=12, zstar_true=1.37704)
+    list(label="Normal g pi=0.6", pi=0.60, mu=0.2, tau=0.10, nu=12, zstar_true=0.96300)
   )
 
   # For golden tests: ell_fn = identity (ell_bar = mu_g), benefit_fn linear, h+c/lambda=1

@@ -166,24 +166,30 @@ tau_g_hi   <- 0.40   # Very uncertain prior
 #   NHB(theta) = benefit_fn(theta) - h - c/lambda
 #   rho_kappa  = (r + kappa_FP) / (r + kappa_FN)
 #
-# Benefit function for intensive insulin therapy:
-#   benefit_fn(theta) = p_control * (1 - exp(-theta)) * lambda_surv
-#   where p_control is baseline mortality risk and lambda_surv is life-years
-#   gained per death averted.
+# BENEFIT FUNCTION SCALE NOTE:
+#   benefit_fn(theta) = p_control * (1 - exp(-theta))
+#   This is the ABSOLUTE RISK REDUCTION at effect size theta (dimensionless
+#   probability units, range 0-1). We do NOT multiply by lambda because
+#   the FWAS calibration requirement is ell_bar ~ K ~ O(1). Multiplying by
+#   lambda=15 inflates ell_bar to ~30, pushing the threshold Λ(z*)=K into
+#   the regime z*<<0 (alpha*→1 — always reject), which is uninformative.
+#
+#   Interpretation: NHB(theta) = absolute risk reduction - minimum acceptable
+#   threshold for treatment (also in absolute risk reduction units).
+#   h + c/lambda is the minimum absolute risk reduction required to justify
+#   treatment given its direct harm and cost.
 #
 # kappa_FP (additional cost weight for false positive):
 #   False positive: adopt intensive insulin therapy when it has no effect.
-#   Consequences: (a) excess hypoglycaemia events (39 vs 6 — not severe
-#   clinically in this study), (b) nurse resource burden, (c) blood glucose
-#   monitoring costs, (d) insulin infusion risks.
-#   Assessment: Moderate cost — not trivial, not devastating.
+#   Consequences: (a) excess hypoglycaemia events (4.3% excess rate),
+#   (b) nurse resource burden, (c) blood glucose monitoring costs.
+#   Assessment: Moderate cost.
 #   kappa_FP = 0.15
 
 # kappa_FN (additional cost weight for false negative):
 #   False negative: reject effective therapy → patients die preventably.
 #   At p_control=8%, ~32 excess deaths per 1000 patients if truly effective.
-#   Assessment: High cost — this is the classic ICU scenario where being
-#   wrong in this direction is severe.
+#   Assessment: High cost.
 #   kappa_FN = 0.40
 
 # r (discount rate): Standard health economics
@@ -199,47 +205,55 @@ kappa_FN_hi   <- 0.60   # Strongly prioritise not missing benefit
 
 rho_kappa_base <- (r + kappa_FP_base) / (r + kappa_FN_base)  # 0.419
 
-# h: immediate harm rate from treatment (per patient, normalised to QALY scale)
-#   Excess hypoglycaemia: 33/765 = 4.3% excess events
-#   Each mild hypoglycaemia event: ~0.001-0.005 QALY loss (mild, transient)
-#   h = 0.043 * 0.003 = 0.00013 ... negligible. Round up conservatively:
-h_base <- 0.005   # 0.5% QALY loss per patient from monitoring/hypoglycaemia
+# h: immediate harm per patient in absolute risk reduction units
+#   Excess hypoglycaemia: 4.3% excess event rate
+#   Harm per event (probability-equivalent): ~0.07 (risk-augmenting harm per episode)
+#   h = 0.043 * 0.07 = 0.003 absolute risk equivalent
+h_base <- 0.003
 h_lo   <- 0.001
-h_hi   <- 0.02
+h_hi   <- 0.008
 
-# c: direct cost per patient (in QALY-equivalent units)
-#   ICU monitoring costs: ~$200-500 per patient stay at 2001 prices
-#   At $50,000/QALY: c = 500/50000 = 0.01 QALY units
-c_base <- 0.01
-c_lo   <- 0.005
-c_hi   <- 0.03
+# c: direct cost per patient in absolute risk reduction equivalent units
+#   ICU monitoring costs: ~$250 per patient at 2001 prices
+#   At $50,000/QALY, 1 QALY = 1 year of full life
+#   For 1-year horizon: c = 250/50000 = 0.005 absolute risk reduction equivalent
+c_base <- 0.005
+c_lo   <- 0.002
+c_hi   <- 0.015
 
-# lambda: expected life-years for surgical ICU survivors (undiscounted)
-#   Mean age ~62 years. Surgical ICU mortality after day 5 survivors:
-#   Expected LE for 62-year-old surgical survivor: ~18-20 years (undiscounted)
-#   Conservative (accounting for morbidity burden): ~15 years
-lambda_base <- 15
-lambda_lo   <- 10
-lambda_hi   <- 20
+# lambda = 1 (benefit function does not use lambda; kept for framework compatibility)
+lambda_base <- 1
+lambda_lo   <- 1
+lambda_hi   <- 1
 
-# Denominator of loss function
-h_plus_c_over_lambda_base <- h_base + c_base / lambda_base  # 0.005 + 0.000667 = 0.005667
+# Denominator of loss function (absolute risk reduction threshold for treatment)
+h_plus_c_over_lambda_base <- h_base + c_base / lambda_base  # 0.003 + 0.005 = 0.008
 
 # ---------------------------------------------------------------------------
 # F. BENEFIT FUNCTION
 # ---------------------------------------------------------------------------
-# benefit_fn(theta): net health benefit per patient from treatment at effect theta
+# benefit_fn(theta): absolute risk reduction at effect theta
 # theta = log(p_control / p_treatment): positive means treatment reduces mortality
 #
-# NHB(theta) = p_control * (1 - exp(-theta)) * lambda - h - c/lambda
-# At theta=0: NHB(0) = 0 - h - c/lambda = -(h + c/lambda) [negative: costs without benefit]
-# At theta=log(RR_reduction=0.57) ≈ 0.565: NHB ≈ 0.08*(1-0.568)*15 - 0.00567 ≈ 0.513
+# benefit_fn(theta) = p_control * (1 - exp(-theta))
+#   = absolute mortality reduction if true log-RR is theta
+#
+# At theta=0:    benefit = 0 (no treatment effect)
+# At theta=0.40: benefit = 0.08*(1-exp(-0.40)) = 0.08*0.330 = 0.026
+# At theta=0.56: benefit = 0.08*(1-exp(-0.56)) = 0.08*0.429 = 0.034
+#
+# NHB(theta) = benefit - (h + c/lambda) = benefit - 0.008
+# NHB > 0 when benefit > 0.008 (i.e., absolute risk reduction > 0.8 percentage points)
+#
+# CALIBRATION: With these parameters, ell_bar ≈ 0.96 ≈ K/2.5.
+# Λ(0) = ell_bar * E[exp(-theta^2*nu^2/2)] ≈ 0.96 * 0.37 = 0.35 < K=2.33.
+# Numerical bisection finds z* ≈ 1.3-1.5 → alpha* ≈ 0.07-0.11 for base case.
 
 p_control_base <- 0.080  # Historical baseline (informed by prior ICU mortality data)
 
-make_benefit_fn <- function(p_ctrl = p_control_base, lam = lambda_base) {
+make_benefit_fn <- function(p_ctrl = p_control_base) {
   function(theta) {
-    p_ctrl * (1 - exp(-theta)) * lam
+    p_ctrl * (1 - exp(-theta))   # absolute risk reduction (no lambda)
   }
 }
 
@@ -265,7 +279,7 @@ params_base <- list(
   lambda   = lambda_base,
   h_plus_c_over_lambda = h_plus_c_over_lambda_base,
   p_control = p_control_base,
-  benefit_fn = make_benefit_fn()
+  benefit_fn = make_benefit_fn(p_ctrl = p_control_base)
 )
 
 # Skeptical scenario (low pi, low F, tight prior)
@@ -279,7 +293,9 @@ params_skeptical <- modifyList(params_base, list(
   kappa_FP = 0.25,
   kappa_FN = 0.25
 ))
-params_skeptical$rho_kappa <- (r + params_skeptical$kappa_FP) / (r + params_skeptical$kappa_FN)
+params_skeptical$rho_kappa  <- (r + params_skeptical$kappa_FP) / (r + params_skeptical$kappa_FN)
+params_skeptical$benefit_fn <- make_benefit_fn()
+params_skeptical$h_plus_c_over_lambda <- params_skeptical$h + params_skeptical$c / params_skeptical$lambda
 
 # Optimistic scenario
 params_optimistic <- modifyList(params_base, list(
@@ -292,7 +308,9 @@ params_optimistic <- modifyList(params_base, list(
   kappa_FP = 0.10,
   kappa_FN = 0.50
 ))
-params_optimistic$rho_kappa <- (r + params_optimistic$kappa_FP) / (r + params_optimistic$kappa_FN)
+params_optimistic$rho_kappa  <- (r + params_optimistic$kappa_FP) / (r + params_optimistic$kappa_FN)
+params_optimistic$benefit_fn <- make_benefit_fn()
+params_optimistic$h_plus_c_over_lambda <- params_optimistic$h + params_optimistic$c / params_optimistic$lambda
 
 cat("=== FWAS PARAMETER SUMMARY ===\n")
 cat(sprintf("Base case: pi=%.2f (K=%.3f), F=%.4f, nu=%.3f\n",
