@@ -177,7 +177,7 @@ Combined analysis: posterior RR ≈ 1.00 (no benefit). The FWAS skeptical scenar
 ```bibtex
 @misc{murtaza2026fwas_vdb2001,
   title   = {{FWAS Retrospective Analysis: Intensive Insulin Therapy in Critically Ill Patients}},
-  author  = {Murtaza, Ayhan},
+  author  = {Murtaza, Muhammad Ayhan},
   year    = {2026},
   url     = {https://github.com/ayhanbaloch/FWAS-Intensive-Insulin-RCT},
   note    = {Retrospective application of Fidelity-Weighted Adaptive Stringency to Van den Berghe 2001}
